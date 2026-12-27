@@ -1,4 +1,5 @@
-<!--
+{% extends "widgets/widget_template.html" %}
+{% comment %}
  Copyright (c) 2025-2026 Splunk Inc.
 
  Licensed under the Apache License, Version 2.0 (the "License");
@@ -12,8 +13,7 @@
  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  See the License for the specific language governing permissions and
  limitations under the License.
--->
-{% extends 'widgets/widget_template.html' %}
+{% endcomment %}
 {% load render_antd_widget %}
 {% block custom_title %}
   <h4 class="widget-title">
