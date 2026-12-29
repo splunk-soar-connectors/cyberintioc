@@ -79,7 +79,9 @@ class CyberintIocConnector(BaseConnector):
                 resp_json = r.json()
             except Exception as e:
                 return RetVal(
-                    action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e}"),
+                    action_result.set_status(
+                        phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e}"
+                    ),
                     None,
                 )
             if 200 <= r.status_code < 399:
@@ -100,7 +102,9 @@ class CyberintIocConnector(BaseConnector):
             if r.status_code == 200:
                 return RetVal(phantom.APP_SUCCESS, {})
             return RetVal(
-                action_result.set_status(phantom.APP_ERROR, "Empty response and no information in the header"),
+                action_result.set_status(
+                    phantom.APP_ERROR, "Empty response and no information in the header"
+                ),
                 None,
             )
 
@@ -130,7 +134,9 @@ class CyberintIocConnector(BaseConnector):
             r = request_func(url, verify=config.get("verify_server_cert") is not False, **kwargs)
         except Exception as e:
             return RetVal(
-                action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {e}"),
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {e}"
+                ),
                 None,
             )
 
@@ -139,7 +145,9 @@ class CyberintIocConnector(BaseConnector):
     def _handle_test_connectivity(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
         self.save_progress("Connecting to endpoint...")
-        ret_val, response = self._make_rest_call(IOC_FEED_TEST_CONNECTION_ENDPOINT, action_result, method="get")
+        ret_val, response = self._make_rest_call(
+            IOC_FEED_TEST_CONNECTION_ENDPOINT, action_result, method="get"
+        )
         if phantom.is_fail(ret_val):
             self.save_progress("Test Connectivity Failed.")
             return action_result.get_status()
@@ -148,7 +156,9 @@ class CyberintIocConnector(BaseConnector):
 
     def _handle_enrich_sha256(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
-        ret_val, response = self._make_rest_call(f"{IOC_ENRICH_SHA256_ENDPOINT}?value={param['Hash']}", action_result)
+        ret_val, response = self._make_rest_call(
+            f"{IOC_ENRICH_SHA256_ENDPOINT}?value={param['Hash']}", action_result
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
         action_result.add_data(response)
@@ -156,7 +166,9 @@ class CyberintIocConnector(BaseConnector):
 
     def _handle_enrich_ipv4(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
-        ret_val, response = self._make_rest_call(f"{IOC_ENRICH_IPV4_ENDPOINT}?value={param['IP']}", action_result)
+        ret_val, response = self._make_rest_call(
+            f"{IOC_ENRICH_IPV4_ENDPOINT}?value={param['IP']}", action_result
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
         action_result.add_data(response)
@@ -164,7 +176,9 @@ class CyberintIocConnector(BaseConnector):
 
     def _handle_enrich_url(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
-        ret_val, response = self._make_rest_call(f"{IOC_ENRICH_URL_ENDPOINT}?value={param['URL']}", action_result)
+        ret_val, response = self._make_rest_call(
+            f"{IOC_ENRICH_URL_ENDPOINT}?value={param['URL']}", action_result
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
         action_result.add_data(response)
@@ -172,7 +186,9 @@ class CyberintIocConnector(BaseConnector):
 
     def _handle_enrich_domain(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
-        ret_val, response = self._make_rest_call(f"{IOC_ENRICH_DOMAIN_ENDPOINT}?value={param['Domain']}", action_result)
+        ret_val, response = self._make_rest_call(
+            f"{IOC_ENRICH_DOMAIN_ENDPOINT}?value={param['Domain']}", action_result
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
         action_result.add_data(response)
@@ -216,7 +232,9 @@ class CyberintIocConnector(BaseConnector):
         while True:
             self.save_progress(f"Fetching IOCs, offset: {offset}")
             ioc_args = f"?limit={limit}&offset={offset}&format=json"
-            ret_val, iocs = self._make_rest_call(f"{IOC_FEED_DAILY_ENDPOINT}/{today}{ioc_args}", action_result)
+            ret_val, iocs = self._make_rest_call(
+                f"{IOC_FEED_DAILY_ENDPOINT}/{today}{ioc_args}", action_result
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
 
