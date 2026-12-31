@@ -7,7 +7,7 @@
     "logo": "logo_cyberintioc.svg",
     "logo_dark": "logo_cyberintioc_dark.svg",
     "product_name": "Cyberint IoC",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "Check Point Cyberint",
     "license": "Copyright (c) Check Point Cyberint, 2025-2026",
@@ -15,7 +15,7 @@
     "utctime_updated": "2026-08-04T00:09:48.502995Z",
     "package_name": "phantom_cyberintioc",
     "main_module": "cyberintioc_connector.py",
-    "min_phantom_version": "6.4.0",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "configuration": {
         "verify_server_cert": {
@@ -243,9 +243,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }

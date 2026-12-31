@@ -4,7 +4,7 @@ Publisher: Check Point Cyberint <br>
 Connector Version: 2.0.0 <br>
 Product Vendor: Check Point Cyberint <br>
 Product Name: Cyberint IoC <br>
-Minimum Product Version: 6.4.0
+Minimum Product Version: 7.0.0
 
 Cyberint and Splunk SOAR integration is here to simplify and streamline indicators for Splunk SOAR, bring enriched threat intelligence from the Argos Edge™ Digital Risk Protection Platform into Splunk SOAR and automatically implement playbooks and incident processes.
 
